@@ -346,7 +346,7 @@ class EDIFormatOrders extends EDIFormat
 						// Date livraison
 						$date = DateTime::createFromFormat('d/m/Y H:i', $line[6] . ' ' . $line[7]);
 						if ($date!==false) {
-							$commande->date_livraison = $date->getTimestamp();
+							$commande->delivery_date = $date->getTimestamp();
 						}
 					}
 
@@ -792,7 +792,7 @@ class EDIFormatOrders extends EDIFormat
 	 * @param array $line line
 	 * @param bool $autoCreate Autocreate
 	 * @param string $output output
-	 * @return int|Societe Soc
+	 * @return int|Contact
 	 * @throws Exception
 	 */
 	public static function getContactFromPAR($line = array(), $autoCreate = false, &$output = '')
